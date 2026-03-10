@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.example.flashcardsapplication.ui.fragments.SplashFragment"
+        android:label="Splash"
+        tools:layout="@layout/fragment_splash">
+        <action
+            android:id="@+id/action_splashFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.flashcardsapplication.ui.fragments.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_categoryListFragment"
+            app:destination="@id/categoryListFragment"
+            app:enterAnim="@android:anim/fade_in"
+            app:exitAnim="@android:anim/fade_out"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/categoryListFragment"
+        android:name="com.example.flashcardsapplication.ui.fragments.CategoryListFragment"
+        android:label="Categories"
+        tools:layout="@layout/fragment_category_list">
+        <action
+            android:id="@+id/action_categoryListFragment_to_cardViewerFragment"
+            app:destination="@id/cardViewerFragment"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right" />
+        <action
+            android:id="@+id/action_categoryListFragment_to_progressStatsFragment"
+            app:destination="@id/progressStatsFragment"
+            app:enterAnim="@android:anim/fade_in" />
+        <action
+            android:id="@+id/action_categoryListFragment_to_testModeFragment"
+            app:destination="@id/testModeFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cardViewerFragment"
+        android:name="com.example.flashcardsapplication.ui.fragments.CardViewerFragment"
+        android:label="Study Cards"
+        tools:layout="@layout/fragment_card_viewer">
+        <argument
+            android:name="categoryId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_cardViewerFragment_to_addCardFragment"
+            app:destination="@id/addCardFragment" />
+        <action
+            android:id="@+id/action_cardViewerFragment_to_testModeFragment"
+            app:destination="@id/testModeFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addCardFragment"
+        android:name="com.example.flashcardsapplication.ui.fragments.AddCardFragment"
+        android:label="Flashcard"
+        tools:layout="@layout/fragment_add_card">
+        <argument
+            android:name="categoryId"
+            android:defaultValue="-1"
+            app:argType="integer" />
+        <argument
+            android:name="flashcardId"
+            android:defaultValue="-1"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/testModeFragment"
+        android:name="com.example.flashcardsapplication.ui.fragments.TestModeFragment"
+        android:label="Test Mode"
+        tools:layout="@layout/fragment_test_mode">
+        <argument
+            android:name="categoryId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_testModeFragment_to_testResultFragment"
+            app:destination="@id/testResultFragment"
+            app:popUpTo="@id/testModeFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/testResultFragment"
+        android:name="com.example.flashcardsapplication.ui.fragments.TestResultFragment"
+        android:label="Test Result"
+        tools:layout="@layout/fragment_test_result">
+        <argument
+            android:name="correct"
+            app:argType="integer" />
+        <argument
+            android:name="total"
+            app:argType="integer" />
+        <argument
+            android:name="categoryId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_testResultFragment_to_testModeFragment"
+            app:destination="@id/testModeFragment"
+            app:popUpTo="@id/categoryListFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/progressStatsFragment"
+        android:name="com.example.flashcardsapplication.ui.fragments.ProgressStatsFragment"
+        android:label="Progress"
+        tools:layout="@layout/fragment_progress_stats" />
+</navigation>
